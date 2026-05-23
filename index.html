@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mimo Agent Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Project overview">
+        <div>
+          <p class="eyebrow">Mimo Agent Lab</p>
+          <h1>研发任务自动化 Agent</h1>
+          <p class="summary">
+            面向大型代码库的高上下文 Agent 工作流演示：全仓扫描、多 Agent 审查、测试修复循环、批量文档生成和 token 预算复盘。
+          </p>
+        </div>
+        <div class="status-strip" aria-label="Run status">
+          <span class="dot"></span>
+          <span>Demo run ready</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="side-panel" aria-label="Task input">
+          <div class="panel-header">
+            <h2>任务输入</h2>
+            <button class="icon-button" id="resetRun" aria-label="重置运行">↺</button>
+          </div>
+
+          <label class="field-label" for="taskSelect">任务类型</label>
+          <select id="taskSelect">
+            <option value="feature">跨模块功能生成</option>
+            <option value="review">全仓代码审查与修复</option>
+            <option value="docs">批量接口文档生成</option>
+            <option value="migration">大型重构迁移</option>
+          </select>
+
+          <label class="field-label" for="taskText">需求描述</label>
+          <textarea id="taskText" rows="7">为一个包含前端后台、Node API、任务队列和数据报表的库存管理系统新增「补货建议」能力：需要扫描历史订单、SKU 库存、供应商交期、权限模块、报表导出、接口文档和测试目录，输出跨模块实现方案、代码变更、测试用例、风险审查和上线检查清单。</textarea>
+
+          <div class="run-options" aria-label="Agent options">
+            <label><input type="checkbox" id="deepReasoning" checked /> 长链推理</label>
+            <label><input type="checkbox" id="multiAgent" checked /> 多 Agent 协作</label>
+            <label><input type="checkbox" id="testLoop" checked /> 测试闭环</label>
+          </div>
+
+          <label class="field-label" for="contextScale">代码库上下文规模</label>
+          <select id="contextScale">
+            <option value="medium">中型项目：约 120 个文件</option>
+            <option value="large" selected>大型项目：约 650 个文件</option>
+            <option value="huge">多仓项目：约 1800 个文件</option>
+          </select>
+
+          <label class="field-label" for="dailyRuns">每日 Agent 运行次数</label>
+          <input id="dailyRuns" type="number" min="1" max="30" value="6" />
+
+          <button class="primary-button" id="runAgent">运行 Agent</button>
+
+          <div class="metric-grid">
+            <div>
+              <span class="metric-label">单次 Token</span>
+              <strong id="tokenCount">14.80M</strong>
+            </div>
+            <div>
+              <span class="metric-label">每日 Token</span>
+              <strong id="dailyTokenCount">88.80M</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="main-panel" aria-label="Agent workflow">
+          <div class="canvas-wrap">
+            <canvas id="flowCanvas" width="960" height="420" aria-label="Agent workflow visualization"></canvas>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Output tabs">
+            <button class="tab active" data-tab="plan" role="tab">计划</button>
+            <button class="tab" data-tab="code" role="tab">代码变更</button>
+            <button class="tab" data-tab="tests" role="tab">测试</button>
+            <button class="tab" data-tab="budget" role="tab">预算</button>
+            <button class="tab" data-tab="log" role="tab">日志</button>
+          </div>
+
+          <div class="output-panel" id="outputPanel" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
